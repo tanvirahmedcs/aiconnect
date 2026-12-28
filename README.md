@@ -125,7 +125,7 @@ sequenceDiagram
 3. On a first visit, your connect button calls `connect()`. The wallet opens its approval window with your site's host and the account that will answer it.
 4. The SDK reads your tool definitions from your MCP server and sends the conversation to the wallet through `chat`.
 5. The wallet's background calls the provider with the visitor's credential and streams the answer back to your page.
-6. When the model asks for a tool, the SDK calls your MCP server from the page, adds the result and asks the model again, until the model answers in plain text.
+6. When the model asks for a tool, the SDK calls your MCP server from the page, adds the result and asks the model again, until the model answers in plain text. With guards on, tool results arrive in salted `<tool-result-{salt}>` envelopes and site instructions in `<instructions-{salt}>`; wallets and providers pass both to the model as they are.
 
 The [introduction](https://tensorpass.app/docs) describes a whole visit step by step.
 
